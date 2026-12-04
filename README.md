@@ -15,3 +15,7 @@
 地图使用 Leaflet 1.9.4（BSD-2-Clause，许可证见 `vendor/LICENSE.txt`），底图优先使用 Esri 世界地形图，加载失败时切换到 OpenStreetMap。地图来源和贡献者信息保留在页面中。
 
 网站只包含行程和酒店介绍，住宿金额、账本与部署凭证保存在发布目录以外。
+
+## 地图底图对比
+
+`map-preview/` 是同一湖北路线与武汉点位的地图效果预览，可以切换四种底图。矢量地图使用 MapLibre GL JS 6.20.0 与 OpenFreeMap；MapLibre 的完整许可证见 `map-preview/LICENSE.txt`。
