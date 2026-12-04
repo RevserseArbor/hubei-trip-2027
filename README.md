@@ -12,6 +12,6 @@
 
 这是纯静态网站。可从仓库的 `main` 分支根目录发布到 GitHub Pages，资源采用相对路径，兼容项目网站的仓库路径前缀。
 
-地图使用 Leaflet 1.9.4（BSD-2-Clause，许可证见 `vendor/LICENSE.txt`），底图使用 OpenTopoMap 与 OpenStreetMap。地图来源和贡献者信息保留在页面中。
+地图使用 Leaflet 1.9.4（BSD-2-Clause，许可证见 `vendor/LICENSE.txt`），底图优先使用 Esri 世界地形图，加载失败时切换到 OpenStreetMap。地图来源和贡献者信息保留在页面中。
 
 网站只包含行程和酒店介绍，住宿金额、账本与部署凭证保存在发布目录以外。
