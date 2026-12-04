@@ -19,3 +19,7 @@
 ## 地图底图对比
 
 `map-preview/` 是同一湖北路线与武汉点位的地图效果预览，可以切换四种底图。矢量地图使用 MapLibre GL JS 6.20.0 与 OpenFreeMap；MapLibre 的完整许可证见 `map-preview/LICENSE.txt`。
+
+## 宜昌行程优先级
+
+宜昌以G348自驾为核心，自由日可以整天酒店休息，父母可分开活动。两坝一峡、三峡大坝和三峡人家只作备选。`g348-route.js`使用OpenStreetMap公开道路形状；国道路段和衔接示意分色，属于规划参考，实际通行和驾驶以临近出发的路况与导航为准。数据遵循ODbL-1.0并保留OpenStreetMap贡献者署名。

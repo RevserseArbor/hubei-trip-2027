@@ -23,10 +23,16 @@ const SPOTS = [
   spot('renjia',12,'三峡人家','yichang',[30.7867376,111.1484975],[6],'3–4 小时','龙津溪、吊脚楼与土家风情。','三峡人家将峡江风光、溪谷与土家文化场景结合起来，龙津溪和沿溪吊脚楼是其中有代表性的游览内容。可以按体力选择水边与溪谷区域，交通、索道和演出场次以景区安排为准。冬天如果天气不理想，保留酒店休息的替代方案。','宜昌市夷陵区三斗坪镇 · 三峡人家景区参考位置','在看过大坝或峡江之后，换一个更接近当地生活的角度。','步行和台阶较多，别把所有区域都设为必去，中途留出休息。','http://www.sanxiarenjia.com/','三峡人家官网'),
   spot('hankou',13,'汉口江滩','wuhan',[30.5932,114.3010],[7],'约 1 小时','回到武汉，给傍晚留一段江风。','汉口江滩是武汉沿江的公共休闲区域，江面与对岸城市景观适合边走边看。2 月 11 日回武汉后的主安排是逛汉口，江滩是这个区域的参考地点之一。具体走哪一段可以现场选择，不需要把每个参考点都当成必须打卡。','武汉市江岸区沿江大道 · 汉口江滩参考区域','从峡江回到江城，给旅行留一个轻松的尾声。','冬天不必长时间站在江边，选一段平缓、有照明的步道即可。','https://www.wuhan.gov.cn/','武汉市人民政府'),
   spot('lihuangpi',14,'黎黄陂路','wuhan',[30.5893019,114.2952376],[7],'40–60 分钟','老建筑与街角，慢慢逛汉口。','黎黄陂路及周边街区保留着一批近代历史建筑，红砖、拱窗与街巷尺度带来不同于武昌的城市体验。可以与汉口江滩搭配短途步行，看看建筑、找个地方吃饭。春节店铺是否营业各不相同，不把某一家餐厅当作行程的唯一选择。','武汉市江岸区黎黄陂路','最后一晚换个街区，补一点汉口的城市气质。','有些路段仍有车辆，慢走即可；老建筑的内部开放情况各不相同。','https://www.wuhan.gov.cn/','武汉市人民政府'),
+  spot('g348',15,'G348 三峡公路 · 宜昌核心自驾','yichang',G348_ROUTE.mid,[5],'半天—1天，按停靠安排','沿西陵峡北岸慢慢开，这段路是宜昌最重点。','G348三峡公路宜昌景观走廊从夷陵区港虹路一带延伸到西陵长江大桥北岸，官方介绍长度约39.6公里，串联峡江、山体与地质科普景观。宜昌段以这条自驾路为核心，先放在2月9日，天气需要时可与2月10日的自由日对调。停靠只选少量正规观景区域；听风谷、明月台、0.618服务区只是可参考的停靠名称，不要求全部打卡。父母可一起坐车、只参加部分路段，也可留在酒店休息或各自安排。','宜昌市夷陵区 · 港虹路—西陵长江大桥北岸景观走廊','在车上就能看峡江风景，停靠范围和步行量可以按各人的体力调整。','白天驾驶，选择正规停车区域。地图实线为国道路段参考，虚线为衔接示意；具体行驶路线以当日路况和导航为准。','https://jtt.hubei.gov.cn/glj/zwdt/szdt/yc/202309/t20230906_4827655.shtml','湖北省交通运输厅 · G348'),
+
 ];
 SPOTS.find(s=>s.id==='tower').required=true;
+SPOTS.find(s=>s.id==='g348').core=true;
+for(const s of SPOTS.filter(s=>['lock','gorge','dam','renjia'].includes(s.id))){s.role='alternate';s.days=s.id==='dam'?[5,6]:[6];}
+SPOTS.find(s=>s.id==='gorge').why='游船可以从水面看西陵峡，是G348自驾之外的一种备选体验。';
+SPOTS.find(s=>s.id==='renjia').summary='溪谷与土家风情，按兴趣和体力作为备选。';
 SPOTS.filter(s=>['hankou','lihuangpi'].includes(s.id)).forEach(s=>{s.role='main';s.areaReference=true;});
-const spotRoleLabel=(s)=>s.required?'必去 · 远观':s.id==='oldtown'?'荆州主安排':s.areaReference?'汉口参考点':s.role==='alternate'?'未确认备选':s.role==='reference'?'交通参考':'行程地点';
+const spotRoleLabel=(s)=>s.core?'宜昌最重点':s.required?'必去 · 远观':s.id==='oldtown'?'荆州主安排':s.areaReference?'汉口参考点':s.role==='alternate'?'未确认备选':s.role==='reference'?'交通参考':'行程地点';
 const SPOT_BY_ID = Object.fromEntries(SPOTS.map(s=>[s.id,s]));
 const HOTELS = {
   wuhan:{name:'武汉万达瑞华',point:[30.5548458,114.3420450],address:'武汉市武昌区东湖路 138 号',status:'已订',note:'2 月 5—7 日 · 2 晚 · 行政房 2 间，含双早与行政酒廊权益'},
@@ -39,24 +45,27 @@ const DAYS = [
   {id:2,title:'武汉市内活动',city:'武汉',short:'武汉市内',summary:'武汉市内活动，具体景点尚未确认，当天安排留待你决定。',transport:'武汉市内 · 地铁或打车。',main:[],alt:['museum','donghu','bridge'],hotel:'wuhan',note:'未确认备选不计入默认路线；黄鹤楼远观已安排在 5 号。'},
   {id:3,title:'武汉停留，荆州暂按晚到',city:'武汉 → 荆州',short:'荆州暂按晚到',summary:'白天留在武汉，暂按傍晚出发、晚上抵达荆州规划，到后入住万枫酒店休息。',transport:'武汉 → 荆州 · 自驾约 3–3.5 小时，出发时段待定。',main:[],alt:[],hotel:'jingzhou',note:'按晚到的节奏留时间，古城墙放在 8 号上午。'},
   {id:4,title:'荆州古城墙，随后前往宜昌',city:'荆州 → 宜昌',short:'荆州古城墙',summary:'在万枫酒店吃早餐后，上午逛荆州古城墙，之后自驾前往宜昌，入住休息。',transport:'荆州 → 宜昌 · 自驾约 1.5–2 小时。',main:['oldtown'],alt:['jzmuseum','riverpark'],hotel:'yichang',note:'古城墙是荆州主安排；博物馆仅作未确认备选，不计入默认行程。'},
-  {id:5,title:'两坝一峡 / 三峡大坝',city:'宜昌',short:'游船 / 大坝',summary:'这一天二选一：坐游船看峡江，或自驾去大坝。选择后，地图和当天安排一起更新。',transport:'',main:[],alt:[],hotel:'yichang',note:'两坝一峡部分套餐可能包含大坝，以所购产品为准；这里按两种出游方案二选一。'},
-  {id:6,title:'溪谷与三峡人家',city:'宜昌',short:'三峡人家',summary:'在龙津溪与吊脚楼之间慢慢走，按天气和体力决定游览范围。',transport:'宜昌市区往返三峡人家 · 自驾，单程约 1–1.5 小时；景区交通另按当日安排。',main:['renjia'],alt:['riverpark'],hotel:'yichang',note:'不适合户外时，改成江边短散步与酒店休息。'},
+  {id:5,title:'G348 三峡公路，沿江慢自驾',city:'宜昌 · G348',short:'G348 核心自驾',summary:'宜昌最重点是G348：白天沿西陵峡北岸慢慢开，挑一两处合适的正规观景区停靠，按体力决定开多远，再回美爵休息。',transport:'美爵酒店往返 G348 景观走廊 · 自驾；国道景观段约39.6公里，含市区衔接与停靠可预留一天。',main:['g348'],alt:['dam'],hotel:'yichang',note:'先放在2月9日；遇到不合适的天气，可与10日自由安排对调。大坝只作沿途备选，G348始终是重点。',family:'你们以G348自驾为重点。父母可以同车、只参加部分路段，也可以留酒店休息或各自活动，出游成员到时再定。'},
+  {id:6,title:'自由安排，可整天酒店休息',city:'宜昌',short:'酒店休息 / 备选',summary:'这一天留白，可以整天在美爵休息，也可以按各人的兴趣和体力分开活动。两坝一峡、三峡大坝、三峡人家都只作备选，没有全员必去项。',transport:'酒店休息无需转场；若各自外出，交通按所选备选项目安排。',main:[],alt:['riverpark'],hotel:'yichang',note:'可以留出完整的一天酒店休息。备选活动按天气和体力选择，不必把一天填满。',family:'父母可以整天在酒店休息，你们也可以休息或各自选一项备选活动，行程无需全员同步。'},
   {id:7,title:'回武汉，逛汉口一带',city:'宜昌 → 武汉 · 汉口',short:'回武汉逛汉口',summary:'上午从宜昌回武汉，抵达后安排逛汉口一带，晚上在武汉住一晚。江滩与黎黄陂路作为区域参考点。',transport:'宜昌 → 武汉 · 自驾约 4–5 小时；抵达后在汉口步行、地铁或打车。',main:['hankou','lihuangpi'],alt:[],hotel:'last',note:'汉口是当天主安排，参考点不要求全部打卡；晚上入住武汉站杨春湖亚朵酒店，为次日返程留出余量。'},
   {id:8,title:'回北京，留一点余味',city:'武汉 → 北京',short:'高铁返京',summary:'高铁回北京，八天七晚到这里结束。',transport:'武汉 → 北京 · 高铁约 4–6 小时，车站与车次待购票确认。',main:['station'],alt:[],hotel:null,note:'前一天已经回到武汉，返程当天按车次从容出发。'},
 ];
 const PLANS = {
-  cruise:{label:'游船方案',title:'两坝一峡',duration:'约 1 天',main:['lock','gorge'],summary:'把一天交给游船，从水面观看葛洲坝过闸与西陵峡风光。具体航线、集合点与是否包含大坝，按所购产品确认。',transport:'游船 + 产品内接驳；按船票要求抵达集合点。'},
-  dam:{label:'大坝方案',title:'三峡大坝',duration:'自驾往返约半天',main:['dam'],summary:'自驾前往三峡大坝旅游区，按景区安排换乘游览观景平台。剩下半天留给市区或酒店休息。',transport:'自驾 + 景区接驳；坝区参观约 2–3 小时，往返预留半天。'},
+  rest:{label:'酒店休息',title:'酒店休息 / 自由安排',duration:'全天留白',main:[],summary:'可以整天酒店休息，也可以各自做一点轻松活动。没有必须参加的景区安排。',transport:'休息无需转场，短途散步按天气和体力决定。'},
+  cruise:{label:'两坝一峡',title:'两坝一峡 · 备选游船',duration:'通常约1天',main:['lock','gorge'],summary:'若想从水面看葛洲坝过闸和西陵峡，可以预览游船作为备选。部分产品还包含大坝，按所购产品确认，和单独大坝出游方式择一即可。',transport:'游船 + 产品内接驳；具体集合点与航线以所购产品为准。'},
+  dam:{label:'三峡大坝',title:'三峡大坝 · 备选',duration:'往返预留半天',main:['dam'],summary:'想看水利工程时可自驾去大坝，再按景区安排换乘。仅作为备选，不与G348绑定为必须完成的组合。',transport:'自驾 + 景区接驳；坝区停留约2–3小时，往返预留半天。'},
+  renjia:{label:'三峡人家',title:'三峡人家 · 备选',duration:'往返约半天—1天',main:['renjia'],summary:'想看溪谷、吊脚楼与土家风情时可选择三峡人家。步行和台阶较多，各人可按体力决定是否参加。',transport:'自驾，市区单程约1–1.5小时；景区交通另按当日安排。'},
 };
-let rememberedPlan='cruise',planConfirmed=false;
-try{const stored=localStorage.getItem('hubei-trip-plan');if(stored==='dam'||stored==='cruise'){rememberedPlan=stored;planConfirmed=true;}}catch{}
-const state = {view:'all',plan:rememberedPlan,planConfirmed,hotels:true,city:'all',keyword:'',selected:null,selectedHotel:null};
+let rememberedPlan='rest';
+try{const stored=localStorage.getItem('hubei-trip-free-day-preview');if(Object.hasOwn(PLANS,stored))rememberedPlan=stored;}catch{}
+const state = {view:'all',plan:rememberedPlan,hotels:true,city:'all',keyword:'',selected:null,selectedHotel:null};
+
 const dateLabel = (id) => `2月${id+4}日`;
 const getDay = () => typeof state.view==='number' ? DAYS[state.view-1] : null;
-const mainIds = (d) => d.id===5 ? PLANS[state.plan].main : d.main;
+const mainIds = (d) => d.id===6 ? PLANS[state.plan].main : d.main;
 const visibleSpots = () => {
   const d=getDay(); const ids=d?[...mainIds(d),...d.alt]:SPOTS.map(s=>s.id);
-  return SPOTS.filter(s=>ids.includes(s.id)&&(state.city==='all'||s.city===state.city)&&(!state.keyword||`${s.name}${s.summary}${s.intro}`.includes(state.keyword)));
+  return [...SPOTS].sort((a,b)=>Number(!!b.core)-Number(!!a.core)).filter(s=>ids.includes(s.id)&&(state.city==='all'||s.city===state.city)&&(!state.keyword||`${s.name}${s.summary}${s.intro}`.includes(state.keyword)));
 };
 
 const map = L.map('map',{minZoom:1,zoomControl:false,scrollWheelZoom:true,attributionControl:true});
@@ -122,7 +131,7 @@ function updateMarkers(){
   }else{
     for(const s of list){
       const alt=s.role==='alternate';
-      const html=`<span class="spot-pin ${alt?'alt':''} ${s.required?'must':''} ${state.selected===s.id?'selected':''}">${s.num}</span>`;
+      const html=`<span class="spot-pin ${alt?'alt':''} ${s.core?'core':''} ${s.required?'must':''} ${state.selected===s.id?'selected':''}">${s.core?'G348':s.num}</span>`;
       const marker=L.marker(s.point,{icon:createIcon(html,'spot-marker',[44,44],[22,22]),title:s.name,keyboard:true,riseOnHover:true}).addTo(markers);
       marker.bindTooltip(s.name,{direction:'top',offset:[0,-16]});marker.on('click',()=>showSpot(s.id));
     }
@@ -144,29 +153,48 @@ function routePoints(){
   if(d.id===3)return[HOTELS.wuhan.point,HOTELS.jingzhou.point||CITY_POINTS.jingzhou];
   if(d.id===4)return[HOTELS.jingzhou.point||CITY_POINTS.jingzhou,SPOT_BY_ID.oldtown.point,HOTELS.yichang.point];
   if(d.id===7)return[HOTELS.yichang.point,SPOT_BY_ID.hankou.point,SPOT_BY_ID.lihuangpi.point,HOTELS.last.point];
-  if(d.id===5&&state.plan==='cruise')return spots;
-  if(d.id===5||d.id===6)return[HOTELS.yichang.point,...spots];
+  if(d.id===5)return[HOTELS.yichang.point,...G348_ROUTE.points];
+  if(d.id===6&&state.plan==='cruise')return spots;
+  if(d.id===6)return[HOTELS.yichang.point,...spots];
   return spots;
+}
+function drawG348(weight=4.5){
+  for(const segment of G348_ROUTE.segments){
+    if(segment.kind==='core'){
+      L.polyline(segment.points,{color:'#fffdf6',weight:weight+3,opacity:.9,interactive:false,lineCap:'round'}).addTo(routeLayer);
+      L.polyline(segment.points,{color:'#245d4f',weight,opacity:1,interactive:true,lineCap:'round'}).bindTooltip('G348 · 宜昌最重点').on('click',()=>showSpot('g348')).addTo(routeLayer);
+    }else{drawLine(segment.points,'access',true,2);}
+  }
 }
 function updateRoutes(){
   routeLayer.clearLayers();let legend='';
   if(state.view==='all'){
     drawLine([...bowed(CITY_POINTS.wuhan,CITY_POINTS.jingzhou,-.075),...bowed(CITY_POINTS.jingzhou,CITY_POINTS.yichang,-.065).slice(1)]);
     drawLine(bowed(CITY_POINTS.yichang,CITY_POINTS.wuhan,.17),'return',true,2.5);
-    legend='<div class="legend-row"><span class="legend-line"></span>去程 · 武汉 → 荆州 → 宜昌</div><div class="legend-row"><span class="legend-line return"></span>返程 · 宜昌 → 武汉</div>';
+    drawG348(3.5);
+    legend='<div class="legend-row"><span class="legend-line"></span>去程 · 武汉 → 荆州 → 宜昌</div><div class="legend-row"><span class="legend-line return"></span>返程 · 宜昌 → 武汉</div><div class="legend-row"><span class="legend-line core"></span>宜昌最重点 · G348 自驾</div>';
   }else if(state.view==='nation'){
     drawLine(bowed([39.8949,116.315],SPOT_BY_ID.station.point,-.15),'main',true,2.5);
     drawLine(bowed(SPOT_BY_ID.station.point,[39.8949,116.315],.14),'return',true,2);
-    drawLine([CITY_POINTS.wuhan,CITY_POINTS.jingzhou,CITY_POINTS.yichang],'main',false,2);
-    legend='<div class="legend-row"><span class="legend-line"></span>北京 ⇄ 武汉 · 高铁</div><div class="legend-row"><span class="legend-line return"></span>湖北段 · 自驾</div>';
+    drawLine([CITY_POINTS.wuhan,CITY_POINTS.jingzhou,CITY_POINTS.yichang],'main',false,2);drawG348(3);
+    legend='<div class="legend-row"><span class="legend-line"></span>北京 ⇄ 武汉 · 高铁</div><div class="legend-row"><span class="legend-line core"></span>宜昌核心 · G348 自驾</div>';
   }else{
-    const d=getDay(),points=routePoints();if(points.length>1)drawLine(points,d.id===7?'return':'main',d.id===5&&state.plan==='cruise');
-    // Unconfirmed alternatives never enter the default route.
-    legend=`<div class="legend-row"><span class="legend-line ${d.id===7?'return':''}"></span>${d.id===5?(state.planConfirmed?'':'预览 · ')+escapeHTML(PLANS[state.plan].label):escapeHTML(d.city)} · 当日示意</div>`;
-    if(d.id===1)legend+='<div class="legend-row">黄鹤楼 · 远观，不入园</div>';
+    const d=getDay(),points=routePoints();
+    if(d.id===5){
+      drawLine([HOTELS.yichang.point,G348_ROUTE.start],'access',true,2);drawG348(5);
+      legend='<div class="legend-row"><span class="legend-line core"></span>G348 · 宜昌最重点</div><div class="legend-row"><span class="legend-line alt"></span>酒店与道路衔接参考</div>';
+    }else if(d.id===6){
+      if(points.length>1)drawLine(points,'access',true,2);
+      legend=state.plan==='rest'?'<div class="legend-row">自由日 · 可整天酒店休息</div>':`<div class="legend-row"><span class="legend-line alt"></span>备选预览 · ${escapeHTML(PLANS[state.plan].label)}</div>`;
+    }else{
+      if(points.length>1)drawLine(points,d.id===7?'return':'main');
+      legend=`<div class="legend-row"><span class="legend-line ${d.id===7?'return':''}"></span>${escapeHTML(d.city)} · 当日示意</div>`;
+      if(d.id===1)legend+='<div class="legend-row">黄鹤楼 · 远观，不入园</div>';
+    }
   }
-  $('map-legend').innerHTML=legend+'<p class="legend-caption">路线示意 · 非导航 · 景点编号可点击</p>';
+  $('map-legend').innerHTML=legend+'<p class="legend-caption">线路参考 · 非导航 · 地点和G348路线可点击</p>';
 }
+
 function fitView(){
   if(state.view==='all'){map.flyToBounds([[30.29,110.99],[30.90,114.46]],{padding:[12,32],duration:.6});return;}
   if(state.view==='nation'){map.flyToBounds([[30.15,110.65],[40.25,116.9]],{padding:[45,65],duration:.7});return;}
@@ -179,7 +207,7 @@ function fitView(){
 function renderNav(){
   $('day-nav').innerHTML=`<button class="day-tab all-tab ${state.view==='all'?'selected':''}" type="button" data-day="all" aria-pressed="${state.view==='all'}"><span class="tab-kicker">THE JOURNEY</span><strong>全程</strong><small>湖北三城</small></button>`+DAYS.map(d=>`<button class="day-tab ${state.view===d.id?'selected':''}" type="button" data-day="${d.id}" aria-pressed="${state.view===d.id}"><span class="tab-kicker">DAY ${String(d.id).padStart(2,'0')}</span><strong>${dateLabel(d.id)}</strong><small>${LUNAR[d.id-1]} · ${d.city.split(' → ').at(-1)}</small></button>`).join('');
 }
-function spotRow(id,alt=false){const s=SPOT_BY_ID[id];return `<button class="story-spot ${alt?'optional':''}" type="button" data-spot="${id}"><span class="num">${s.num}</span><span class="spot-name">${escapeHTML(s.name)}${s.required?' <em class="required-tag">必去</em>':''}</span><span class="duration">${escapeHTML(s.duration)}</span><span class="arrow">↗</span></button>`;}
+function spotRow(id,alt=false){const s=SPOT_BY_ID[id];return `<button class="story-spot ${alt?'optional':''}" type="button" data-spot="${id}"><span class="num">${s.num}</span><span class="spot-name">${escapeHTML(s.name)}${s.core?' <em class="core-tag">最重点</em>':s.required?' <em class="required-tag">必去</em>':''}</span><span class="duration">${escapeHTML(s.duration)}</span><span class="arrow">↗</span></button>`;}
 function hotelCard(d){
   if(!d.hotel)return '<div class="hotel-card pending"><span class="hotel-symbol">↗</span><div><b>返程 · 无新增住宿</b><p>当天回北京，八天七晚到这里结束。</p></div></div>';
   const h=HOTELS[d.hotel];
@@ -200,27 +228,28 @@ function renderPanel(){
   const d=getDay();
   $('panel-title').textContent=d?'这一天，怎么走':'八天，慢慢走';
   $('panel-badge').textContent=d?`${dateLabel(d.id)} · ${LUNAR[d.id-1]}`:'计划行程';
-  $('panel-intro').textContent=d?'交通与停留时间均为估计，景区安排待确认。':'武汉 2 晚 → 荆州 1 晚 → 宜昌 3 晚 → 武汉 1 晚。四段住宿均已订；车次与预约尚未确认。';
+  $('panel-intro').textContent=d?'交通与停留时间均为估计，参与成员按当天体力灵活安排。':'武汉 2 晚 → 荆州 1 晚 → 宜昌 3 晚 → 武汉 1 晚。四段住宿均已订；宜昌最重点是G348，其他景点只作备选。';
   if(!d){
-    const legs=[['武汉','2 晚','5 号远观黄鹤楼，不入园；其余武汉景点待确认。',2],['荆州','1 晚','7 号暂按晚到、入住万枫，8 号早餐后逛荆州古城墙。',3],['宜昌','3 晚','两天完整游览，大坝或游船二选一，再看三峡人家。',5],['武汉','1 晚','11 号回武汉逛汉口，12 号高铁返京。',7]];
-    $('day-detail').innerHTML='<p class="overview-intro">从城市到古城，再进入峡江山水。主线每天留一件值得做的事，其余时间用来休息。</p>'+legs.map((l,i)=>`<div class="overview-leg"><span class="leg-number">${i+1}</span><div><h3>${l[0]}<small>${l[1]}</small></h3><p>${l[2]}</p><button type="button" data-day="${l[3]}">查看这段行程 ↗</button>${hotelCard(DAYS[l[3]-1])}</div></div>`).join('');
+    const legs=[['武汉','2 晚','5 号远观黄鹤楼，不入园；其余武汉景点待确认。',2],['荆州','1 晚','7 号暂按晚到、入住万枫，8 号早餐后逛荆州古城墙。',3],['宜昌','3 晚','G348最重点；另一完整日可酒店休息，景区只作备选。',5],['武汉','1 晚','11 号回武汉逛汉口，12 号高铁返京。',7]];
+    $('day-detail').innerHTML='<p class="overview-intro">沿江慢游，宜昌把时间优先留给G348。父母可以只参加部分活动、分开安排或酒店休息。</p>'+legs.map((l,i)=>`<div class="overview-leg"><span class="leg-number">${i+1}</span><div><h3>${l[0]}<small>${l[1]}</small></h3><p>${l[2]}</p><button type="button" data-day="${l[3]}">查看这段行程 ↗</button>${hotelCard(DAYS[l[3]-1])}</div></div>`).join('');
   }else{
-    const plan=d.id===5?PLANS[state.plan]:null;
-    const picker=plan?`<div class="plan-picker" role="group" aria-label="两坝一峡与三峡大坝二选一">${Object.entries(PLANS).map(([id,p])=>`<button type="button" data-plan="${id}" class="plan-button ${id===state.plan&&state.planConfirmed?'selected':''}" aria-pressed="${id===state.plan&&state.planConfirmed}"><span class="plan-check">${id===state.plan&&state.planConfirmed?'✓':''}</span><b>${p.label}</b><small>${p.title} · ${p.duration}</small></button>`).join('')}</div>`:'';
-    $('day-detail').innerHTML=`<article class="day-story"><div class="story-meta"><span class="day-id">DAY ${String(d.id).padStart(2,'0')}</span><span>${dateLabel(d.id)}</span><span class="lunar">${LUNAR[d.id-1]}</span></div><h3>${escapeHTML(d.title)}${plan?' <small style="font:10px system-ui;color:var(--orange)">二选一</small>':''}</h3><p class="story-summary">${escapeHTML(d.summary)}</p>${picker}${plan&&!state.planConfirmed?'<p class="candidate-note">两种方案尚未选择，地图先预览游船方案；点击任一方案后再计入复制行程。</p>':''}${plan?`<p class="story-summary">${escapeHTML(plan.summary)}</p>`:''}<div class="transport-note"><span>↗</span>${escapeHTML(plan?plan.transport:d.transport)}</div>${mainIds(d).length?'<p class="section-label">'+(plan?(state.planConfirmed?'本方案地点':'方案预览点位'):d.id===7?'汉口主安排 · 区域参考点':'当天主安排')+'</p>'+mainIds(d).map(id=>spotRow(id)).join(''):''}${d.alt.length?'<details class="candidate-section"><summary>未确认备选 · 不加入默认行程</summary><p class="candidate-note">以下仅保留景点介绍，是否去尚未确认。</p>'+d.alt.map(id=>spotRow(id,true)).join('')+'</details>':''}${hotelCard(d)}<p class="day-note">${escapeHTML(d.note)}</p></article>`;
+    const preview=d.id===6?PLANS[state.plan]:null;
+    const picker=preview?`<details class="optional-activities" ${state.plan==='rest'?'':'open'}><summary>可选活动 · 只作备选</summary><p class="candidate-note">这里可以预览一个活动，也可以选择整天休息。父母可自行选择是否参加，预览不代表全员行程。</p><div class="plan-picker" role="group" aria-label="自由日的备选活动预览">${Object.entries(PLANS).map(([id,p])=>`<button type="button" data-plan="${id}" class="plan-button ${id===state.plan?'selected':''}" aria-pressed="${id===state.plan}"><b>${p.label}</b><small>${p.duration}</small></button>`).join('')}</div>${state.plan!=='rest'?`<p class="section-label alt">当前备选预览 · 可随时改回休息</p><p class="story-summary">${escapeHTML(preview.summary)}</p><div class="transport-note"><span>↗</span>${escapeHTML(preview.transport)}</div>${mainIds(d).map(id=>spotRow(id,true)).join('')}`:''}</details>`:'';
+    $('day-detail').innerHTML=`<article class="day-story"><div class="story-meta"><span class="day-id">DAY ${String(d.id).padStart(2,'0')}</span><span>${dateLabel(d.id)}</span><span class="lunar">${LUNAR[d.id-1]}</span></div><h3>${escapeHTML(d.title)}${d.id===5?' <em class="core-tag">宜昌最重点</em>':''}</h3><p class="story-summary">${escapeHTML(d.summary)}</p><div class="transport-note"><span>↗</span>${escapeHTML(d.transport)}</div>${d.family?`<div class="family-note"><b>父母可分开安排</b><p>${escapeHTML(d.family)}</p></div>`:''}${d.id!==6&&mainIds(d).length?'<p class="section-label">'+(d.id===5?'核心自驾路线':d.id===7?'汉口主安排 · 区域参考点':'当天主安排')+'</p>'+mainIds(d).map(id=>spotRow(id)).join(''):''}${picker}${d.alt.length?'<details class="candidate-section"><summary>其他备选 · 由各人自由选择</summary><p class="candidate-note">仅保留介绍，不加入默认主线。</p>'+d.alt.map(id=>spotRow(id,true)).join('')+'</details>':''}${hotelCard(d)}<p class="day-note">${escapeHTML(d.note)}</p></article>`;
   }
   $('day-list').innerHTML=DAYS.map(d=>`<button class="mini-day ${state.view===d.id?'selected':''}" type="button" data-day="${d.id}"><span class="mini-num">D${d.id}</span><span class="mini-name">${escapeHTML(d.short)}</span><span>${dateLabel(d.id)}</span></button>`).join('');
 }
+
 function renderSpotList(){
   $('city-filters').innerHTML=[['all','全部'],...Object.entries(CITY_NAMES)].map(([id,name])=>`<button class="city-filter ${state.city===id?'selected':''}" type="button" data-city="${id}" aria-pressed="${state.city===id}">${name}</button>`).join('');
   const spots=visibleSpots().filter(s=>s.role!=='reference');
-  $('spot-list').innerHTML=spots.length?spots.map(s=>`<button class="spot-card ${s.required?'required':''}" type="button" data-spot="${s.id}" aria-label="查看${escapeHTML(s.name)}介绍"><div class="spot-card-meta"><span class="card-num">${String(s.num).padStart(2,'0')}</span><span>${CITY_NAMES[s.city]}</span><span>${spotRoleLabel(s)}</span></div><b>${escapeHTML(s.name)}</b><p>${escapeHTML(s.summary)}</p><div class="card-bottom"><span>${escapeHTML(s.duration)}</span><span>查看介绍 ↗</span></div></button>`).join(''):`<p class="empty-list">${getDay()&&!state.keyword?'这一天以停留、转场和入住为主，具体景点安排尚未确认。':'没有匹配的景点，换个关键词或切回全部试试。'}</p>`;
+  $('spot-list').innerHTML=spots.length?spots.map(s=>`<button class="spot-card ${s.core?'core':''} ${s.required?'required':''}" type="button" data-spot="${s.id}" aria-label="查看${escapeHTML(s.name)}介绍"><div class="spot-card-meta"><span class="card-num">${String(s.num).padStart(2,'0')}</span><span>${CITY_NAMES[s.city]}</span><span>${spotRoleLabel(s)}</span></div><b>${escapeHTML(s.name)}</b><p>${escapeHTML(s.summary)}</p><div class="card-bottom"><span>${escapeHTML(s.duration)}</span><span>查看介绍 ↗</span></div></button>`).join(''):`<p class="empty-list">${getDay()&&!state.keyword?'这一天以停留、转场和入住为主，具体景点安排尚未确认。':'没有匹配的景点，换个关键词或切回全部试试。'}</p>`;
 }
 function render(){
   renderNav();renderPanel();renderSpotList();updateMarkers();updateRoutes();
   const d=getDay();$('map-title').textContent=d?`D${d.id} · ${d.city}`:state.view==='nation'?'全国路线':'湖北全程';
   $('map-subtitle').textContent=d?d.short:'武汉 — 荆州 — 宜昌';
-  $('map-date').textContent=d?`${dateLabel(d.id)} · ${LUNAR[d.id-1]}${d.id===5?' · '+(state.planConfirmed?'':'预览 · ')+PLANS[state.plan].label:''}`:'长江沿岸 · 八天七晚';
+  $('map-date').textContent=d?`${dateLabel(d.id)} · ${LUNAR[d.id-1]}${d.id===5?' · G348核心自驾':d.id===6?' · '+(state.plan==='rest'?'自由休息':'备选预览 · '+PLANS[state.plan].label):''}`:'长江沿岸 · 八天七晚';
   $('nation-view').textContent=state.view==='nation'?'返回湖北':'全国路线';
   $('hotel-toggle').setAttribute('aria-pressed',String(state.hotels));$('hotel-toggle').textContent=state.hotels?'隐藏住宿':'显示住宿';
 }
@@ -229,14 +258,21 @@ function selectDay(view){
   const button=$('day-nav').querySelector(`[data-day="${view}"]`);if(button)button.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 }
 function showSpot(id){
-  const s=SPOT_BY_ID[id];if(!s)return;state.selected=id;updateMarkers();map.flyTo(s.point,13,{duration:.65});
+  const s=SPOT_BY_ID[id];if(!s)return;state.selected=id;updateMarkers();if(s.core){map.flyToBounds(G348_ROUTE.points,{padding:[45,55],maxZoom:12,duration:.65});}else{map.flyTo(s.point,13,{duration:.65});}
   const dayLinks=s.days.map(d=>`<button class="dialog-day" type="button" data-dialog-day="${d}">D${d} · ${dateLabel(d)}</button>`).join('');
-  $('dialog-content').innerHTML=`<div class="dialog-kicker"><span class="dialog-num">${s.num}</span><span>${CITY_NAMES[s.city]}</span><span>${spotRoleLabel(s)}</span></div><h2 id="dialog-title">${escapeHTML(s.name)}</h2><p class="dialog-intro">${escapeHTML(s.intro)}</p><dl class="dialog-facts"><dt>地点</dt><dd>${escapeHTML(s.address)}</dd><dt>建议停留</dt><dd>${escapeHTML(s.duration)}</dd><dt>${s.role==='alternate'?'可考虑日期（未确认）':'行程日期'}</dt><dd>${dayLinks}</dd></dl><section class="dialog-section"><h3>为什么值得去</h3><p>${escapeHTML(s.why)}</p></section><section class="dialog-section"><h3>亲子提示</h3><p>${escapeHTML(s.tip)}</p></section><p class="opening-note">${s.id==='tower'?'按远观安排，不进入黄鹤楼景区、不登楼；地图标注的是地标位置，具体观察点待选。':s.role==='reference'?'进出车站与车次以购票结果为准；本页为交通方位参考。':OPEN_NOTE}</p><div class="source-links"><a href="${escapeHTML(s.source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.label)} ↗</a></div>`;
+  $('dialog-content').innerHTML=`<div class="dialog-kicker"><span class="dialog-num">${s.num}</span><span>${CITY_NAMES[s.city]}</span><span>${spotRoleLabel(s)}</span></div><h2 id="dialog-title">${escapeHTML(s.name)}</h2><p class="dialog-intro">${escapeHTML(s.intro)}</p><dl class="dialog-facts"><dt>地点</dt><dd>${escapeHTML(s.address)}</dd><dt>建议停留</dt><dd>${escapeHTML(s.duration)}</dd><dt>${s.role==='alternate'?'可考虑日期（未确认）':'行程日期'}</dt><dd>${dayLinks}</dd></dl><section class="dialog-section"><h3>为什么值得去</h3><p>${escapeHTML(s.why)}</p></section><section class="dialog-section"><h3>亲子提示</h3><p>${escapeHTML(s.tip)}</p></section><p class="opening-note">${s.core?'G348为宜昌最重点。实线为国道路段参考，虚线为衔接示意；出发前核实天气和道路通行，按正规停车指引停靠。父母可只参与部分活动或酒店休息。':s.id==='tower'?'按远观安排，不进入黄鹤楼景区、不登楼；地图标注的是地标位置，具体观察点待选。':s.role==='reference'?'进出车站与车次以购票结果为准；本页为交通方位参考。':OPEN_NOTE}</p><div class="source-links"><a href="${escapeHTML(s.source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.label)} ↗</a></div>`;
   if(!$('spot-dialog').open)$('spot-dialog').showModal();$('dialog-close').focus();
 }
 let toastTimer;
 function toast(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2500);}
-function tripText(){return '江城到三峡 · 2027 春节行旅\n2月5日除夕出发，2月12日返回 · 8天7晚\n武汉2晚 → 荆州1晚 → 宜昌3晚 → 武汉1晚\n\n'+DAYS.map(d=>{const p=d.id===5?PLANS[state.plan]:null;const h=d.hotel?HOTELS[d.hotel]:null;return `D${d.id} ${dateLabel(d.id)} ${LUNAR[d.id-1]}｜${d.title}\n${p?(state.planConfirmed?p.label+'：'+p.title+'\n'+p.summary:'两坝一峡 / 三峡大坝 · 二选一，待你选择'):d.summary}\n交通：${p?(state.planConfirmed?p.transport:'游船或自驾，随最终选择确定'):d.transport}\n${h?'住宿：'+h.name+'（'+h.status+'）'+'\n'+h.note:'当天返回北京，无新增住宿'}`;}).join('\n\n')+'\n\n住宿均已订；时间为估计，车次与春节景区安排仍待确认。';}
+function tripText(){
+  return '江城到三峡 · 2027 春节行旅\n2月5日除夕出发，2月12日返回 · 8天7晚\n武汉2晚 → 荆州1晚 → 宜昌3晚 → 武汉1晚\n宜昌最重点：G348自驾。父母可分开活动、部分同行或酒店休息。\n\n'+DAYS.map(d=>{
+    const h=d.hotel?HOTELS[d.hotel]:null;
+    const preview=d.id===6&&state.plan!=='rest'?`\n当前预览的备选活动（可调整，非全员必去）：${PLANS[state.plan].title}`:'';
+    return `D${d.id} ${dateLabel(d.id)} ${LUNAR[d.id-1]}｜${d.title}\n${d.summary}\n交通：${d.transport}${d.family?'\n父母安排：'+d.family:''}${preview}\n${h?'住宿：'+h.name+'（'+h.status+'）'+'\n'+h.note:'当天返回北京，无新增住宿'}`;
+  }).join('\n\n')+'\n\n宜昌备选（未确认，可各自选择）：两坝一峡 / 三峡大坝 / 三峡人家 / 江边短散步。可整天酒店休息，备选不绑定为全员行程。\n住宿均已订；时间为估计，车次、路况与春节景区安排出发前再确认。';
+}
+
 async function copyTrip(){
   const text=tripText();let ok=false;
   try{await navigator.clipboard.writeText(text);ok=true;}catch{const el=document.createElement('textarea');el.value=text;el.style.cssText='position:fixed;left:-9999px';document.body.append(el);el.select();ok=document.execCommand('copy');el.remove();}
@@ -247,7 +283,7 @@ document.addEventListener('click',(event)=>{
   if(button.dataset.day!==undefined){const v=button.dataset.day;selectDay(v==='all'?'all':Number(v));}
   if(button.dataset.spot)showSpot(button.dataset.spot);
   if(button.dataset.hotel)showHotel(button.dataset.hotel);
-  if(button.dataset.plan){state.plan=button.dataset.plan;state.planConfirmed=true;state.selected=null;try{localStorage.setItem('hubei-trip-plan',state.plan);}catch{}render();fitView();}
+  if(button.dataset.plan){state.plan=button.dataset.plan;state.selected=null;try{localStorage.setItem('hubei-trip-free-day-preview',state.plan);}catch{}render();fitView();}
   if(button.dataset.city){state.city=button.dataset.city;renderSpotList();updateMarkers();}
   if(button.dataset.dialogDay){$('spot-dialog').close();selectDay(Number(button.dataset.dialogDay));}
 });
