@@ -9,10 +9,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23194a3d'/%3E%3Cpath d='M12 44q10-17 20-8t20-13M12 30q10-17 20-8t20-13' fill='none' stroke='%23e7d6b2' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="map-preview/maplibre-gl.css">
-  <link rel="stylesheet" href="styles.css?v=20261204-g348-flex">
+  <link rel="stylesheet" href="styles.css?v=20261204-trains">
   <script defer src="vendor/leaflet.js"></script>
-  <script defer src="g348-route.js?v=20261204-g348-flex"></script>
-  <script defer src="app.js?v=20261204-g348-flex"></script>
+  <script defer src="g348-route.js?v=20261204-trains"></script>
+  <script defer src="app.js?v=20261204-trains"></script>
 </head>
 <body>
   <div class="page">
@@ -34,6 +34,8 @@
       <div class="city-journey"><span>武汉 <small>2 晚</small></span><i>→</i><span>荆州 <small>1 晚</small></span><i>→</i><span>宜昌 <small>3 晚</small></span><i>→</i><span>武汉 <small>1 晚</small></span></div>
       <span class="drive-note">湖北段 · 自驾</span>
     </section>
+
+    <section id="train-options" class="train-options" aria-label="暂定高铁车次和优先顺序"></section>
 
     <nav id="day-nav" class="day-nav" aria-label="选择行程日期"></nav>
 

@@ -6,10 +6,12 @@ const CITY_NAMES = { wuhan:'武汉', jingzhou:'荆州', yichang:'宜昌' };
 const CITY_POINTS = { wuhan:[30.575,114.315], jingzhou:[30.352,112.190], yichang:[30.697,111.286] };
 const CITY_NIGHTS = { wuhan:'2 晚 + 1 晚', jingzhou:'1 晚', yichang:'3 晚' };
 const LUNAR = ['除夕','初一','初二','初三','初四','初五','初六','初七'];
+const TRAIN_OPTIONS={outbound:{date:'2月5日',direction:'北京 → 武汉',preferred:'G339',backup:'G381'},inbound:{date:'2月12日',direction:'武汉 → 北京',preferred:'G348',backup:'G320'}};
+const trainDescription=(key)=>{const t=TRAIN_OPTIONS[key];return `${t.direction} · 高铁车次暂定：优先${t.preferred}，备选${t.backup}；车站、时刻与车次开行以最终购票信息为准。`;};
 const OPEN_NOTE = '2027 年春节开放、预约及演出安排尚待官方公布，出发前请再确认。';
 const spot = (id,num,name,city,point,days,duration,summary,intro,address,why,tip,source,label,role='main') => ({id,num,name,city,point,days,duration,summary,intro,address,why,tip,source,label,role});
 const SPOTS = [
-  spot('station',1,'武汉站','wuhan',[30.6097,114.4241],[1,8],'交通参考','高铁进出武汉的方位参考。','武汉站是武汉的主要高铁车站之一，可以换乘地铁进城。本页用它表示北京往返武汉的交通方位；具体到站、返程车站与车次仍待购票确认，地图标记不代表已确定从这座车站出发。','武汉市洪山区 · 武汉站参考区域','先了解车站与市区的关系，安排进出城的时间。','带孩子和行李时，为出站、换乘和用餐留出余量。','https://www.12306.cn/','铁路 12306','reference'),
+  spot('station',1,'武汉站','wuhan',[30.6097,114.4241],[1,8],'交通参考','去返高铁候选车次的车站方位参考。',`武汉站是武汉的主要高铁车站之一，可以换乘地铁进城。${trainDescription('outbound')} ${trainDescription('inbound')} 这里的G348是返程高铁车次，与宜昌G348三峡公路不同。地图标注武汉站的参考位置，具体车站仍以实际购票信息为准。`,'武汉市洪山区 · 武汉站参考区域','先了解车站与市区的关系，安排进出城的时间。','带孩子和行李时，为出站、换乘和用餐留出余量。','https://www.12306.cn/','铁路 12306','reference'),
   spot('museum',2,'湖北省博物馆','wuhan',[30.5640058,114.3599758],[2],'2–3 小时','从编钟与越王勾践剑认识荆楚。','湖北省博物馆位于东湖之畔，曾侯乙编钟、越王勾践剑等馆藏让楚地历史变得具体。可以先挑重点展厅，带孩子边看边讲，不必一次走完所有展览。编钟演奏是否开放及具体场次，请以当时的官方公告为准。','武汉市武昌区东湖路 160 号','国宝与楚文化集中在一处，是这趟湖北旅行的好起点。','先选孩子感兴趣的两三件文物，参观中间留时间坐下休息。','http://www.hbww.org/','湖北省博物馆官网','alternate'),
   spot('donghu',3,'东湖听涛','wuhan',[30.5651328,114.3689100],[2],'1–1.5 小时','看完省博，沿湖走一段。','听涛是东湖的滨湖游览区域，湖岸步道、亭阁与开阔水面很适合慢慢散步。看完省博后可以根据天气接一段短步行，把行程留得松一些。地图标的是听涛区域参考位置，入园和停车仍需按现场指引选择。','武汉东湖生态旅游风景区 · 听涛区域','比继续赶景点轻松，给大人和孩子都留一点户外时间。','冬天湖边有风，选一段平缓步道即可，不必绕湖走很久。','https://www.wuhan.gov.cn/','武汉市人民政府','alternate'),
   spot('tower',4,'黄鹤楼 · 远观（不入园）','wuhan',[30.5470810,114.2970471],[1],'30–45 分钟（远观）','远观黄鹤楼，不入园、不登楼。','黄鹤楼位于武昌蛇山，是江南三大名楼之一，现有楼体于 1985 年重建。这趟行程安排在 2 月 5 日远观，不入园、不登楼。地图标注的是楼的位置参考，具体远观地点与时间按高铁抵达情况再选择。','武汉市武昌区蛇山 · 地标位置参考，远观地点待选','从远处看江城地标，安排一段短散步即可。','不进入景区，不安排登楼；抵达后按实际时间留一段短散步。','http://www.cnhhl.com/','黄鹤楼公园官网'),
@@ -41,14 +43,14 @@ const HOTELS = {
   last:{name:'武汉站杨春湖亚朵酒店',point:[30.621081595865174,114.40900840607951],address:'武汉市洪山区友谊大道 1388 号 5 号楼',status:'已订',note:'2 月 11—12 日 · 1 晚 · 高级城景大床房 2 间，含早餐与免费送站'},
 };
 const DAYS = [
-  {id:1,title:'抵达武汉，远观黄鹤楼',city:'北京 → 武汉',short:'黄鹤楼远观',summary:'高铁抵达武汉后安排远观黄鹤楼，不进入景区、不登楼。具体时段按到达时间安排，再入住休息与用餐。',transport:'北京 → 武汉 · 高铁约 4–6 小时；市内用地铁或打车。',main:['station','tower'],alt:[],hotel:'wuhan',note:'黄鹤楼按远观安排，具体观察点与时段待高铁车次确定，不预排入园。'},
+  {id:1,title:'抵达武汉，远观黄鹤楼',city:'北京 → 武汉',short:'黄鹤楼远观',summary:'高铁抵达武汉后安排远观黄鹤楼，不进入景区、不登楼。具体时段按到达时间安排，再入住休息与用餐。',transport:trainDescription('outbound')+' 市内用地铁或打车。',main:['station','tower'],alt:[],hotel:'wuhan',note:'去程优先G339，备选G381，均为暂定。黄鹤楼远观地点与时段按最终到站时间安排，不预排入园。'},
   {id:2,title:'武汉市内活动',city:'武汉',short:'武汉市内',summary:'武汉市内活动，具体景点尚未确认，当天安排留待你决定。',transport:'武汉市内 · 地铁或打车。',main:[],alt:['museum','donghu','bridge'],hotel:'wuhan',note:'未确认备选不计入默认路线；黄鹤楼远观已安排在 5 号。'},
   {id:3,title:'武汉停留，荆州暂按晚到',city:'武汉 → 荆州',short:'荆州暂按晚到',summary:'白天留在武汉，暂按傍晚出发、晚上抵达荆州规划，到后入住万枫酒店休息。',transport:'武汉 → 荆州 · 自驾约 3–3.5 小时，出发时段待定。',main:[],alt:[],hotel:'jingzhou',note:'按晚到的节奏留时间，古城墙放在 8 号上午。'},
   {id:4,title:'荆州古城墙，随后前往宜昌',city:'荆州 → 宜昌',short:'荆州古城墙',summary:'在万枫酒店吃早餐后，上午逛荆州古城墙，之后自驾前往宜昌，入住休息。',transport:'荆州 → 宜昌 · 自驾约 1.5–2 小时。',main:['oldtown'],alt:['jzmuseum','riverpark'],hotel:'yichang',note:'古城墙是荆州主安排；博物馆仅作未确认备选，不计入默认行程。'},
   {id:5,title:'G348 三峡公路，沿江慢自驾',city:'宜昌 · G348',short:'G348 核心自驾',summary:'宜昌最重点是G348：白天沿西陵峡北岸慢慢开，挑一两处合适的正规观景区停靠，按体力决定开多远，再回美爵休息。',transport:'美爵酒店往返 G348 景观走廊 · 自驾；国道景观段约39.6公里，含市区衔接与停靠可预留一天。',main:['g348'],alt:['dam'],hotel:'yichang',note:'先放在2月9日；遇到不合适的天气，可与10日自由安排对调。大坝只作沿途备选，G348始终是重点。',family:'你们以G348自驾为重点。父母可以同车、只参加部分路段，也可以留酒店休息或各自活动，出游成员到时再定。'},
   {id:6,title:'自由安排，可整天酒店休息',city:'宜昌',short:'酒店休息 / 备选',summary:'这一天留白，可以整天在美爵休息，也可以按各人的兴趣和体力分开活动。两坝一峡、三峡大坝、三峡人家都只作备选，没有全员必去项。',transport:'酒店休息无需转场；若各自外出，交通按所选备选项目安排。',main:[],alt:['riverpark'],hotel:'yichang',note:'可以留出完整的一天酒店休息。备选活动按天气和体力选择，不必把一天填满。',family:'父母可以整天在酒店休息，你们也可以休息或各自选一项备选活动，行程无需全员同步。'},
   {id:7,title:'回武汉，逛汉口一带',city:'宜昌 → 武汉 · 汉口',short:'回武汉逛汉口',summary:'上午从宜昌回武汉，抵达后安排逛汉口一带，晚上在武汉住一晚。江滩与黎黄陂路作为区域参考点。',transport:'宜昌 → 武汉 · 自驾约 4–5 小时；抵达后在汉口步行、地铁或打车。',main:['hankou','lihuangpi'],alt:[],hotel:'last',note:'汉口是当天主安排，参考点不要求全部打卡；晚上入住武汉站杨春湖亚朵酒店，为次日返程留出余量。'},
-  {id:8,title:'回北京，留一点余味',city:'武汉 → 北京',short:'高铁返京',summary:'高铁回北京，八天七晚到这里结束。',transport:'武汉 → 北京 · 高铁约 4–6 小时，车站与车次待购票确认。',main:['station'],alt:[],hotel:null,note:'前一天已经回到武汉，返程当天按车次从容出发。'},
+  {id:8,title:'回北京，留一点余味',city:'武汉 → 北京',short:'高铁返京',summary:'高铁回北京，八天七晚到这里结束。',transport:trainDescription('inbound'),main:['station'],alt:[],hotel:null,note:'返程高铁暂定优先G348，备选G320。G348车次与宜昌G348国道是不同交通项目；按实际购票与酒店送站安排出发。'},
 ];
 const PLANS = {
   rest:{label:'酒店休息',title:'酒店休息 / 自由安排',duration:'全天留白',main:[],summary:'可以整天酒店休息，也可以各自做一点轻松活动。没有必须参加的景区安排。',transport:'休息无需转场，短途散步按天气和体力决定。'},
@@ -177,7 +179,7 @@ function updateRoutes(){
     drawLine(bowed([39.8949,116.315],SPOT_BY_ID.station.point,-.15),'main',true,2.5);
     drawLine(bowed(SPOT_BY_ID.station.point,[39.8949,116.315],.14),'return',true,2);
     drawLine([CITY_POINTS.wuhan,CITY_POINTS.jingzhou,CITY_POINTS.yichang],'main',false,2);drawG348(3);
-    legend='<div class="legend-row"><span class="legend-line"></span>北京 ⇄ 武汉 · 高铁</div><div class="legend-row"><span class="legend-line core"></span>宜昌核心 · G348 自驾</div>';
+    legend='<div class="legend-row"><span class="legend-line"></span>去程高铁暂定：G339优先 / G381</div><div class="legend-row"><span class="legend-line return"></span>返程高铁暂定：G348优先 / G320</div><div class="legend-row"><span class="legend-line core"></span>宜昌核心 · G348国道自驾</div>';
   }else{
     const d=getDay(),points=routePoints();
     if(d.id===5){
@@ -246,6 +248,7 @@ function renderSpotList(){
   $('spot-list').innerHTML=spots.length?spots.map(s=>`<button class="spot-card ${s.core?'core':''} ${s.required?'required':''}" type="button" data-spot="${s.id}" aria-label="查看${escapeHTML(s.name)}介绍"><div class="spot-card-meta"><span class="card-num">${String(s.num).padStart(2,'0')}</span><span>${CITY_NAMES[s.city]}</span><span>${spotRoleLabel(s)}</span></div><b>${escapeHTML(s.name)}</b><p>${escapeHTML(s.summary)}</p><div class="card-bottom"><span>${escapeHTML(s.duration)}</span><span>查看介绍 ↗</span></div></button>`).join(''):`<p class="empty-list">${getDay()&&!state.keyword?'这一天以停留、转场和入住为主，具体景点安排尚未确认。':'没有匹配的景点，换个关键词或切回全部试试。'}</p>`;
 }
 function render(){
+  $('train-options').innerHTML=Object.values(TRAIN_OPTIONS).map(t=>`<div class="train-option"><span class="train-date">${t.date} ${t.direction}</span><span><b>高铁 ${t.preferred}</b> 优先 · ${t.backup} 备选</span><em>暂定</em></div>`).join('');
   renderNav();renderPanel();renderSpotList();updateMarkers();updateRoutes();
   const d=getDay();$('map-title').textContent=d?`D${d.id} · ${d.city}`:state.view==='nation'?'全国路线':'湖北全程';
   $('map-subtitle').textContent=d?d.short:'武汉 — 荆州 — 宜昌';
