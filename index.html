@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#194a3d">
+  <meta name="description" content="2027年春节，2月5日除夕出发、2月12日返回。武汉、荆州、宜昌八天七晚，探索地图与每日行程。">
+  <title>江城到三峡 · 2027 春节行旅</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23194a3d'/%3E%3Cpath d='M12 44q10-17 20-8t20-13M12 30q10-17 20-8t20-13' fill='none' stroke='%23e7d6b2' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="heading">
+        <p class="eyebrow"><span class="brand-mark">≋</span> HUBEI JOURNEY <span class="eyebrow-line"></span> 春节行旅 · 2027</p>
+        <h1>江城到<span>三峡</span></h1>
+        <p class="lede">沿江而行，把时间留给风景和家人。</p>
+      </div>
+      <div class="trip-summary">
+        <div class="date-range"><span>02.05</span><span class="date-dash">—</span><span>02.12</span><small>2027</small></div>
+        <p><span class="status-dot"></span> 2 月 5 日除夕出发 <span class="summary-sep">·</span> 8 天 7 晚</p>
+        <button id="copy-trip" class="copy-button" type="button"><span aria-hidden="true">↗</span> 复制行程</button>
+      </div>
+    </header>
+
+    <section class="journey-strip" aria-label="旅行路线与交通">
+      <div class="rail-note"><span class="transport-icon" aria-hidden="true">▤</span><b>北京 ⇄ 武汉</b><span>高铁往返</span></div>
+      <div class="city-journey"><span>武汉 <small>2 晚</small></span><i>→</i><span>荆州 <small>1 晚</small></span><i>→</i><span>宜昌 <small>3 晚</small></span><i>→</i><span>武汉 <small>1 晚</small></span></div>
+      <span class="drive-note">湖北段 · 自驾</span>
+    </section>
+
+    <nav id="day-nav" class="day-nav" aria-label="选择行程日期"></nav>
+
+    <div class="workspace">
+      <section class="map-column" aria-label="行程地图">
+        <div class="map-topbar">
+          <div class="map-title"><span class="map-dot"></span><b id="map-title">湖北全程</b><span id="map-subtitle">武汉 — 荆州 — 宜昌</span></div>
+          <div class="map-actions"><button id="nation-view" class="pill" type="button">全国路线</button><button id="hotel-toggle" class="pill" type="button" aria-pressed="false">住宿标记</button><button id="fit-view" class="icon-button" type="button" aria-label="回到当前路线" title="回到当前路线">⌖</button></div>
+        </div>
+        <div class="map-shell">
+          <div id="map" aria-label="可缩放、可点击的行程地图"></div>
+          <div class="map-caption"><span id="map-date">长江沿岸 · 八天七晚</span><span class="map-caption-sub">点击地点，发现沿途</span></div>
+          <div id="tile-error" class="tile-error" hidden>底图加载较慢，地点和路线仍可使用。<button id="retry-tiles" type="button">重新加载</button></div>
+          <div id="map-legend" class="map-legend"></div>
+        </div>
+        <div class="map-footnote"><span>城市连线为行程示意，非导航路线。</span><span>底图可缩放 · 点击标记查看介绍</span></div>
+        <div class="explore-header"><h2>沿途值得停留</h2><span>主线与备选分开安排</span></div>
+        <div class="explore-controls"><div id="city-filters" class="city-filters" aria-label="按城市筛选景点"></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="spot-search" type="search" placeholder="找一个景点" aria-label="搜索景点"></label></div>
+        <div id="spot-list" class="spot-list"></div>
+      </section>
+
+      <aside class="itinerary" aria-label="每日行程">
+        <div class="itinerary-title"><div><p class="eyebrow small">THE ITINERARY</p><h2 id="panel-title">八天，慢慢走</h2></div><span id="panel-badge" class="badge">计划行程</span></div>
+        <p id="panel-intro" class="panel-intro">武汉与宜昌住宿已订，荆州待定；车次与景区预约尚未确认。</p>
+        <div id="day-detail"></div>
+        <div class="mini-overview"><h3>行程一览</h3><div id="day-list"></div></div>
+        <p class="trip-note">车程与停留时长为估计，春节车流、天气和当日运营可能影响安排。</p>
+      </aside>
+    </div>
+    <footer><span class="footer-brand">江城到三峡</span><span>2027 年 2 月 5—12 日 · 武汉 / 荆州 / 宜昌</span><span>为一趟从容的旅行</span></footer>
+  </div>
+
+  <dialog id="spot-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner"><button id="dialog-close" class="dialog-close" type="button" aria-label="关闭景点详情">×</button><div id="dialog-content"></div></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">请启用 JavaScript，以查看地图和交互行程。</p></noscript>
+</body>
+</html>
