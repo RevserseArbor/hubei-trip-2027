@@ -15,7 +15,7 @@ const SPOTS = [
   spot('museum',2,'湖北省博物馆','wuhan',[30.5640058,114.3599758],[2],'2–3 小时','从编钟与越王勾践剑认识荆楚。','湖北省博物馆位于东湖之畔，曾侯乙编钟、越王勾践剑等馆藏让楚地历史变得具体。可以先挑重点展厅，带孩子边看边讲，不必一次走完所有展览。编钟演奏是否开放及具体场次，请以当时的官方公告为准。','武汉市武昌区东湖路 160 号','国宝与楚文化集中在一处，是这趟湖北旅行的好起点。','先选孩子感兴趣的两三件文物，参观中间留时间坐下休息。','http://www.hbww.org/','湖北省博物馆官网','alternate'),
   spot('donghu',3,'东湖听涛','wuhan',[30.5651328,114.3689100],[2],'1–1.5 小时','看完省博，沿湖走一段。','听涛是东湖的滨湖游览区域，湖岸步道、亭阁与开阔水面很适合慢慢散步。看完省博后可以根据天气接一段短步行，把行程留得松一些。地图标的是听涛区域参考位置，入园和停车仍需按现场指引选择。','武汉东湖生态旅游风景区 · 听涛区域','比继续赶景点轻松，给大人和孩子都留一点户外时间。','冬天湖边有风，选一段平缓步道即可，不必绕湖走很久。','https://www.wuhan.gov.cn/','武汉市人民政府','alternate'),
   spot('tower',4,'黄鹤楼 · 远观（不入园）','wuhan',[30.5470810,114.2970471],[1],'30–45 分钟（远观）','远观黄鹤楼，不入园、不登楼。','黄鹤楼位于武昌蛇山，是江南三大名楼之一，现有楼体于 1985 年重建。这趟行程安排在 2 月 5 日远观，不入园、不登楼。地图标注的是楼的位置参考，具体远观地点与时间按高铁抵达情况再选择。','武汉市武昌区蛇山 · 地标位置参考，远观地点待选','从远处看江城地标，安排一段短散步即可。','不进入景区，不安排登楼；抵达后按实际时间留一段短散步。','http://www.cnhhl.com/','黄鹤楼公园官网'),
-  spot('bridge',5,'武汉长江大桥','wuhan',[30.5517920,114.2834570],[2],'30–40 分钟','在江边看新中国第一座长江大桥。','武汉长江大桥于 1957 年通车，是长江上第一座公路铁路两用桥。它把龟山与蛇山连接起来，桥头和江边都有观看桥梁的角度。可以在黄鹤楼之后顺路看一眼，是否上桥步行，按天气、现场通行情况和体力决定。','武汉长江两岸之间 · 桥梁参考位置','桥梁、江水与两岸山势，组成武汉最有辨识度的景观。','桥上风通常更明显，带低龄孩子也可以选择江边远观。','https://www.hubei.gov.cn/','湖北省人民政府','alternate'),
+  spot('bridge',5,'武汉长江大桥 · 桥头与江边短逛','wuhan',[30.5517920,114.2834570],[3],'约1小时，按体力调整','在江边看新中国第一座长江大桥。','武汉长江大桥于 1957 年通车，是长江上第一座公路铁路两用桥。它把龟山与蛇山连接起来，桥头和江边都有观看桥梁的角度。安排在2月7日上午，在桥头、江边看一看并短走一段，再办理退房和午饭，预计下午取车后前往荆州。具体散步路段按天气、现场通行和体力决定。','武汉长江两岸之间 · 桥梁位置参考，桥头或沿江路段现场选择','桥梁、江水与两岸山势，组成武汉最有辨识度的景观。','桥上风通常更明显，带低龄孩子也可以选择江边远观。','https://www.hubei.gov.cn/','湖北省人民政府'),
   spot('oldtown',6,'荆州古城墙 · 东门宾阳楼','jingzhou',[30.3502871,112.2104491],[4],'1.5–2 小时','登城、看护城河，慢慢进入楚地。','荆州古城墙、城门与护城河保留了古城的格局，东门宾阳楼是其中有代表性的地点。荆州段的主安排是古城墙，暂放在 2 月 8 日上午，适配前一晚抵达的节奏。登城开放范围以现场公告为准，不必走完整圈。','荆州市荆州区 · 古城东门宾阳楼','沿城墙与护城河走一段，感受荆州的历史轮廓。','城墙台阶不一定平整，想轻松一些就以城门和护城河周边为主。','https://www.hubei.gov.cn/jmct/hbgk/202604/t20260412_5912206_5.shtml','湖北省人民政府 · 荆州'),
   spot('jzmuseum',7,'荆州博物馆','jingzhou',[30.3556235,112.1745154],[4],'1.5–2 小时','漆器、简牍与楚秦汉的生活。','荆州博物馆的楚秦汉漆木器、简牍和丝织品，是理解当地历史的重要线索。这里保留景点介绍，作为未确认备选。它没有被安排进默认行程，也不会代替古城墙；是否参观，需要你决定后再加入。','荆州市荆州区荆中路 166 号','荆州出土文物让楚文化从概念变成具体的生活用品。','参观前可以先讲一点楚国故事，把注意力放在几件好理解的文物上。','http://www.jzmsm.org/','荆州博物馆官网','alternate'),
   spot('riverpark',8,'宜昌江滨公园','yichang',[30.6935,111.2915],[4,6],'40–60 分钟','到达之后，不赶路的江边散步。','宜昌沿江有连续的公共休闲空间，江滨公园是市区散步的一个选择。到达当天如果还早，可以沿江走一小段；如果三峡人家当天遇到天气或体力问题，也可以把江边散步与酒店休息作为替代。这里标注的是公园参考区域。','宜昌市西陵区沿江大道 · 江滨公园区域','让山水行程之间有一段不需要买票和赶时间的休息。','选有照明、平缓的步道，遇到湿滑台阶就绕开。','https://www.yichang.gov.cn/','宜昌市人民政府','alternate'),
@@ -44,12 +44,12 @@ const HOTELS = {
 };
 const DAYS = [
   {id:1,title:'抵达武汉，远观黄鹤楼',city:'北京 → 武汉',short:'黄鹤楼远观',summary:'高铁抵达武汉后安排远观黄鹤楼，不进入景区、不登楼。具体时段按到达时间安排，再入住休息与用餐。',transport:trainDescription('outbound')+' 市内用地铁或打车。',main:['station','tower'],alt:[],hotel:'wuhan',note:'去程优先G339，备选G381，均为暂定。黄鹤楼远观地点与时段按最终到站时间安排，不预排入园。'},
-  {id:2,title:'武汉市内活动',city:'武汉',short:'武汉市内',summary:'武汉市内活动，具体景点尚未确认，当天安排留待你决定。',transport:'武汉市内 · 地铁或打车。',main:[],alt:['museum','donghu','bridge'],hotel:'wuhan',note:'未确认备选不计入默认路线；黄鹤楼远观已安排在 5 号。'},
-  {id:3,title:'武汉停留，荆州暂按晚到',city:'武汉 → 荆州',short:'荆州暂按晚到',summary:'白天留在武汉，暂按傍晚出发、晚上抵达荆州规划，到后入住万枫酒店休息。',transport:'武汉 → 荆州 · 自驾约 3–3.5 小时，出发时段待定。',main:[],alt:[],hotel:'jingzhou',note:'按晚到的节奏留时间，古城墙放在 8 号上午。'},
+  {id:2,title:'省博／东湖一带，轻松选组合',city:'武汉',short:'省博 / 东湖备选',summary:'这一天集中考虑省博与东湖这一片，按预约、天气和体力选一个或组合游览，给吃饭与酒店休息留时间。具体参观项目尚未确认。',transport:'武汉市内 · 地铁或打车；省博、东湖为备选组合。',main:[],alt:['museum','donghu'],hotel:'wuhan',note:'具体是否入馆以预约和开放信息为准。长江大桥安排在7号上午，5号仍按黄鹤楼远观。'},
+  {id:3,title:'上午长江大桥，下午取车去荆州',city:'武汉 → 荆州',short:'大桥 / 取车转场',summary:'上午在长江大桥桥头、江边短走约1小时，午间办理退房、吃饭，行李可先寄存。预计下午取到租车后带上行李，再自驾去荆州，晚上入住万枫休息。',transport:'上午武汉市内步行、地铁或打车；预计下午取车后，武汉 → 荆州自驾约3–3.5小时，春节再留车流余量。',main:['bridge'],alt:[],hotel:'jingzhou',note:'取车时间暂按7号下午，门店与具体时刻未定。桥头散步路段按现场选择；荆州古城墙放在8号上午。'},
   {id:4,title:'荆州古城墙，随后前往宜昌',city:'荆州 → 宜昌',short:'荆州古城墙',summary:'在万枫酒店吃早餐后，上午逛荆州古城墙，之后自驾前往宜昌，入住休息。',transport:'荆州 → 宜昌 · 自驾约 1.5–2 小时。',main:['oldtown'],alt:['jzmuseum','riverpark'],hotel:'yichang',note:'古城墙是荆州主安排；博物馆仅作未确认备选，不计入默认行程。'},
   {id:5,title:'G348 三峡公路，沿江慢自驾',city:'宜昌 · G348',short:'G348 核心自驾',summary:'宜昌最重点是G348：白天沿西陵峡北岸慢慢开，挑一两处合适的正规观景区停靠，按体力决定开多远，再回美爵休息。',transport:'美爵酒店往返 G348 景观走廊 · 自驾；国道景观段约39.6公里，含市区衔接与停靠可预留一天。',main:['g348'],alt:['dam'],hotel:'yichang',note:'先放在2月9日；遇到不合适的天气，可与10日自由安排对调。大坝只作沿途备选，G348始终是重点。',family:'你们以G348自驾为重点。父母可以同车、只参加部分路段，也可以留酒店休息或各自活动，出游成员到时再定。'},
   {id:6,title:'自由安排，可整天酒店休息',city:'宜昌',short:'酒店休息 / 备选',summary:'这一天留白，可以整天在美爵休息，也可以按各人的兴趣和体力分开活动。两坝一峡、三峡大坝、三峡人家都只作备选，没有全员必去项。',transport:'酒店休息无需转场；若各自外出，交通按所选备选项目安排。',main:[],alt:['riverpark'],hotel:'yichang',note:'可以留出完整的一天酒店休息。备选活动按天气和体力选择，不必把一天填满。',family:'父母可以整天在酒店休息，你们也可以休息或各自选一项备选活动，行程无需全员同步。'},
-  {id:7,title:'回武汉，逛汉口一带',city:'宜昌 → 武汉 · 汉口',short:'回武汉逛汉口',summary:'上午从宜昌回武汉，抵达后安排逛汉口一带，晚上在武汉住一晚。江滩与黎黄陂路作为区域参考点。',transport:'宜昌 → 武汉 · 自驾约 4–5 小时；抵达后在汉口步行、地铁或打车。',main:['hankou','lihuangpi'],alt:[],hotel:'last',note:'汉口是当天主安排，参考点不要求全部打卡；晚上入住武汉站杨春湖亚朵酒店，为次日返程留出余量。'},
+  {id:7,title:'回武汉，下午还车与汉口短逛',city:'宜昌 → 武汉 · 汉口',short:'还车 / 汉口短逛',summary:'上午从宜昌出发，给预计下午还车留足车程余量。回武汉后安排汉口短逛，可考虑放在还车后的傍晚，具体先后顺序按还车门店位置再排。晚上入住武汉站杨春湖亚朵。',transport:'宜昌 → 武汉自驾常规约4–5小时，按预计11号下午还车倒推出发时间，春节增加余量；汉口步行、地铁或打车。',main:['hankou','lihuangpi'],alt:[],hotel:'last',note:'预计11号下午还车，门店与具体时刻未定；江滩、黎黄陂路是汉口参考点，可选一段短逛，不要求全部打卡。'},
   {id:8,title:'回北京，留一点余味',city:'武汉 → 北京',short:'高铁返京',summary:'高铁回北京，八天七晚到这里结束。',transport:trainDescription('inbound'),main:['station'],alt:[],hotel:null,note:'返程高铁暂定优先G348，备选G320。G348车次与宜昌G348国道是不同交通项目；按实际购票与酒店送站安排出发。'},
 ];
 const PLANS = {
@@ -152,7 +152,7 @@ function routePoints(){
   const d=getDay();if(!d)return [];
   const spots=mainIds(d).map(id=>SPOT_BY_ID[id].point);
   if(d.id===1)return[SPOT_BY_ID.station.point,HOTELS.wuhan.point,SPOT_BY_ID.tower.point];
-  if(d.id===3)return[HOTELS.wuhan.point,HOTELS.jingzhou.point||CITY_POINTS.jingzhou];
+  if(d.id===3)return[HOTELS.wuhan.point,SPOT_BY_ID.bridge.point,HOTELS.jingzhou.point||CITY_POINTS.jingzhou];
   if(d.id===4)return[HOTELS.jingzhou.point||CITY_POINTS.jingzhou,SPOT_BY_ID.oldtown.point,HOTELS.yichang.point];
   if(d.id===7)return[HOTELS.yichang.point,SPOT_BY_ID.hankou.point,SPOT_BY_ID.lihuangpi.point,HOTELS.last.point];
   if(d.id===5)return[HOTELS.yichang.point,...G348_ROUTE.points];
@@ -182,7 +182,11 @@ function updateRoutes(){
     legend='<div class="legend-row"><span class="legend-line"></span>去程高铁暂定：G339优先 / G381</div><div class="legend-row"><span class="legend-line return"></span>返程高铁暂定：G348优先 / G320</div><div class="legend-row"><span class="legend-line core"></span>宜昌核心 · G348国道自驾</div>';
   }else{
     const d=getDay(),points=routePoints();
-    if(d.id===5){
+    if(d.id===3){
+      drawLine([HOTELS.wuhan.point,SPOT_BY_ID.bridge.point],'access',true,2);
+      drawLine([HOTELS.wuhan.point,HOTELS.jingzhou.point],'main',false,3);
+      legend='<div class="legend-row"><span class="legend-line alt"></span>上午大桥 · 市内短逛参考</div><div class="legend-row"><span class="legend-line"></span>预计下午取车 → 自驾荆州</div>';
+    }else if(d.id===5){
       drawLine([HOTELS.yichang.point,G348_ROUTE.start],'access',true,2);drawG348(5);
       legend='<div class="legend-row"><span class="legend-line core"></span>G348 · 宜昌最重点</div><div class="legend-row"><span class="legend-line alt"></span>酒店与道路衔接参考</div>';
     }else if(d.id===6){
@@ -232,7 +236,7 @@ function renderPanel(){
   $('panel-badge').textContent=d?`${dateLabel(d.id)} · ${LUNAR[d.id-1]}`:'计划行程';
   $('panel-intro').textContent=d?'交通与停留时间均为估计，参与成员按当天体力灵活安排。':'武汉 2 晚 → 荆州 1 晚 → 宜昌 3 晚 → 武汉 1 晚。四段住宿均已订；宜昌最重点是G348，其他景点只作备选。';
   if(!d){
-    const legs=[['武汉','2 晚','5 号远观黄鹤楼，不入园；其余武汉景点待确认。',2],['荆州','1 晚','7 号暂按晚到、入住万枫，8 号早餐后逛荆州古城墙。',3],['宜昌','3 晚','G348最重点；另一完整日可酒店休息，景区只作备选。',5],['武汉','1 晚','11 号回武汉逛汉口，12 号高铁返京。',7]];
+    const legs=[['武汉','2 晚','5号远观黄鹤楼；6号省博／东湖备选组合，7号上午看长江大桥。',2],['荆州','1 晚','7号上午大桥、预计下午取车转场，晚住万枫；8号早餐后逛古城墙。',3],['宜昌','3 晚','G348最重点；另一完整日可酒店休息，景区只作备选。',5],['武汉','1 晚','11号上午回武汉，预计下午还车并安排汉口短逛；12号高铁返京。',7]];
     $('day-detail').innerHTML='<p class="overview-intro">沿江慢游，宜昌把时间优先留给G348。父母可以只参加部分活动、分开安排或酒店休息。</p>'+legs.map((l,i)=>`<div class="overview-leg"><span class="leg-number">${i+1}</span><div><h3>${l[0]}<small>${l[1]}</small></h3><p>${l[2]}</p><button type="button" data-day="${l[3]}">查看这段行程 ↗</button>${hotelCard(DAYS[l[3]-1])}</div></div>`).join('');
   }else{
     const preview=d.id===6?PLANS[state.plan]:null;
