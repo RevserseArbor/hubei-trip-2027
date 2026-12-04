@@ -12,7 +12,7 @@
 
 这是纯静态网站。可从仓库的 `main` 分支根目录发布到 GitHub Pages，资源采用相对路径，兼容项目网站的仓库路径前缀。
 
-地图使用 Leaflet 1.9.4（BSD-2-Clause，许可证见 `vendor/LICENSE.txt`），底图优先使用 Esri 世界地形图，加载失败时切换到 OpenStreetMap。地图来源和贡献者信息保留在页面中。
+地图交互使用 Leaflet 1.9.4，默认底图使用 MapLibre GL JS 6.20.0 与 OpenFreeMap，并通过 MapLibre GL Leaflet 0.1.4 集成。默认样式为中文标注的淡蓝水系。浏览器无法加载矢量地图时，回退到 Esri 世界地形图或 OpenStreetMap。相关许可证保存在 `vendor/` 与 `map-preview/LICENSE.txt`，地图来源和贡献者信息保留在页面中。
 
 网站只包含行程和酒店介绍，住宿金额、账本与部署凭证保存在发布目录以外。
 

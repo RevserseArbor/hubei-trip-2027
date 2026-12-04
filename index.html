@@ -8,9 +8,10 @@
   <title>江城到三峡 · 2027 春节行旅</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23194a3d'/%3E%3Cpath d='M12 44q10-17 20-8t20-13M12 30q10-17 20-8t20-13' fill='none' stroke='%23e7d6b2' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/leaflet.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="map-preview/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css?v=20261204-jingzhou-blue">
   <script defer src="vendor/leaflet.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=20261204-jingzhou-blue"></script>
 </head>
 <body>
   <div class="page">
@@ -47,19 +48,22 @@
           <div id="tile-error" class="tile-error" hidden>底图加载较慢，地点和路线仍可使用。<button id="retry-tiles" type="button">重新加载</button></div>
           <div id="map-legend" class="map-legend"></div>
         </div>
-        <div class="map-footnote"><span>城市连线为行程示意，非导航路线。</span><span>底图可缩放 · 点击标记查看介绍</span></div>
-        <div class="explore-header"><h2>沿途值得停留</h2><span>主线与备选分开安排</span></div>
-        <div class="explore-controls"><div id="city-filters" class="city-filters" aria-label="按城市筛选景点"></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="spot-search" type="search" placeholder="找一个景点" aria-label="搜索景点"></label></div>
-        <div id="spot-list" class="spot-list"></div>
+        <div class="map-footnote"><span>城市连线为行程示意，非导航路线。</span><span>淡蓝水系 · 点击景点和住宿查看介绍</span></div>
+
       </section>
 
       <aside class="itinerary" aria-label="每日行程">
         <div class="itinerary-title"><div><p class="eyebrow small">THE ITINERARY</p><h2 id="panel-title">八天，慢慢走</h2></div><span id="panel-badge" class="badge">计划行程</span></div>
-        <p id="panel-intro" class="panel-intro">武汉与宜昌住宿已订，荆州待定；车次与景区预约尚未确认。</p>
+        <p id="panel-intro" class="panel-intro">四段住宿均已订；车次与景区预约尚未确认。</p>
         <div id="day-detail"></div>
         <div class="mini-overview"><h3>行程一览</h3><div id="day-list"></div></div>
         <p class="trip-note">车程与停留时长为估计，春节车流、天气和当日运营可能影响安排。</p>
       </aside>
+      <section class="explore-section" aria-label="沿途景点介绍">
+        <div class="explore-header"><h2>沿途值得停留</h2><span>主线与备选分开安排</span></div>
+        <div class="explore-controls"><div id="city-filters" class="city-filters" aria-label="按城市筛选景点"></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="spot-search" type="search" placeholder="找一个景点" aria-label="搜索景点"></label></div>
+        <div id="spot-list" class="spot-list"></div>
+      </section>
     </div>
     <footer><span class="footer-brand">江城到三峡</span><span>2027 年 2 月 5—12 日 · 武汉 / 荆州 / 宜昌</span><span>为一趟从容的旅行</span></footer>
   </div>
