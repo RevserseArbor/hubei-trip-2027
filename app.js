@@ -188,6 +188,7 @@ function hotelCard(d){
 function showHotel(id){
   const h=HOTELS[id];if(!h)return;
   state.selected=null;state.selectedHotel=id;state.hotels=true;
+  $('hotel-toggle').setAttribute('aria-pressed','true');$('hotel-toggle').textContent='隐藏住宿';
   if(h.point)map.flyTo(h.point,13,{duration:.65});
   updateMarkers();
   const dates=DAYS.filter(d=>d.hotel===id).map(d=>`<button class="dialog-day" type="button" data-dialog-day="${d.id}">D${d.id} · ${dateLabel(d.id)}</button>`).join('');
